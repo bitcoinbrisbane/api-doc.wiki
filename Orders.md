@@ -1,0 +1,1 @@
+A BitPOS Order represents a purchase that your customer wants to make, stored in the BitPOS platform for payment.
