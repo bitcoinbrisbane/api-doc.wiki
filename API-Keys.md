@@ -1,0 +1,1 @@
+An API Key is the indentifer used to secure your access to the BitPOS Platform.
