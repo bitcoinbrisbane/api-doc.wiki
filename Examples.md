@@ -129,9 +129,9 @@ $decoded = decode_json($statusResponse->content);
 print "Current order status is: $decoded->{'status'}\n\n";
 ```
 
-## 8.4 c#
+## 8.4 c Sharp
 ## 8.4.1 REST
-```csharp
+```c#
 var httpWebRequest = (HttpWebRequest)WebRequest.Create("https://rest.bitpos.me/services/webpay/order/create");
 httpWebRequest.ContentType = "application/json";
 httpWebRequest.Method = "POST";
@@ -154,3 +154,4 @@ using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
 {
     var result = streamReader.ReadToEnd();
 }
+```
