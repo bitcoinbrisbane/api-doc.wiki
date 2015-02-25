@@ -132,28 +132,25 @@ print "Current order status is: $decoded->{'status'}\n\n";
 ## 8.4 c#
 ## 8.4.1 REST
 ```csharp
-            var httpWebRequest = (HttpWebRequest)WebRequest.Create("https://rest.bitpos.me/services/webpay/order/create");
-            httpWebRequest.ContentType = "text/json";
-            httpWebRequest.Method = "POST";
-            httpWebRequest.Credentials = new NetworkCredential("apikey", "password");
+var httpWebRequest = (HttpWebRequest)WebRequest.Create("https://rest.bitpos.me/services/webpay/order/create");
+httpWebRequest.ContentType = "application/json";
+httpWebRequest.Method = "POST";
+httpWebRequest.Credentials = new NetworkCredential("apikey", "username");
 
-            Order o = new Order() { amount = 200, currency = "AUD", reference = "TEST" };
+Order order = new Order() { amount = 200, currency = "AUD", reference = "TEST" };
 
-            using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
-            {
-                //string json = "{\"user\":\"test\"," +
-                //              "\"password\":\"bla\"}";
+using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
+{
+    string json = JsonConvert.SerializeObject(order);
+    Console.WriteLine(json);
 
-                string json = JsonConvert.SerializeObject(o);
-                Console.WriteLine(json);
+    streamWriter.Write(json);
+    streamWriter.Flush();
+    streamWriter.Close();
+}
 
-                streamWriter.Write(json);
-                streamWriter.Flush();
-                streamWriter.Close();
-            }
-
-            var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-            using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
-            {
-                var result = streamReader.ReadToEnd();
-            }
+var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+{
+    var result = streamReader.ReadToEnd();
+}
