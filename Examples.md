@@ -137,7 +137,7 @@ httpWebRequest.ContentType = "application/json";
 httpWebRequest.Method = "POST";
 httpWebRequest.Credentials = new NetworkCredential("apikey", "username");
 
-Order order = new Order() { amount = 200, currency = "AUD", reference = "TEST" };
+Order order = new Order() { amount = 200, currency = "AUD", reference = "BitcoinBrisbane_1" };
 
 using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
 {
