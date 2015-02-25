@@ -135,7 +135,7 @@ print "Current order status is: $decoded->{'status'}\n\n";
 var httpWebRequest = (HttpWebRequest)WebRequest.Create("https://rest.bitpos.me/services/webpay/order/create");
 httpWebRequest.ContentType = "application/json";
 httpWebRequest.Method = "POST";
-httpWebRequest.Credentials = new NetworkCredential("apikey", "username");
+httpWebRequest.Credentials = new NetworkCredential("apikey", "password");
 
 Order order = new Order() { amount = 200, currency = "AUD", reference = "BitcoinBrisbane_1" };
 
