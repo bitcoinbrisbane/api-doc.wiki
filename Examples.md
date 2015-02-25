@@ -127,6 +127,7 @@ print $statusResponse->content;
 print "\n\n";
 $decoded = decode_json($statusResponse->content);
 print "Current order status is: $decoded->{'status'}\n\n";
+```
 
 ## 8.4 c#
 ## 8.4.1 REST
