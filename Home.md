@@ -5,8 +5,8 @@ Disclaimer.  This information has been taken from the pdf documentation and tran
 ## Table of Contents
 1. Table of Contents
 2. Table of Figures
-3. Versioning
-4. Introduction
+3. Versioning (Now managed via Github commits)
+4. [Introduction](https://github.com/bitcoinbrisbane/api-doc/wiki/Introduction)
 5. [API Keys](https://github.com/bitcoinbrisbane/api-doc/wiki/API-Keys)
 6. Orders
 7. Theming
