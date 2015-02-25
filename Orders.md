@@ -2,9 +2,9 @@ A BitPOS _Order_ represents a purchase that your customer wants to make, stored 
 
 ## 6.1 Creating an Order
 
-#### 6.1.1 Order confirmation
+### 6.1.1 Order confirmation
 
-### 6.2 Parameters
+## 6.2 Parameters
 | Parameter     | Definition          |
 | ------------- |:-------------:|
 | currency     | Lorem ipsum dolor sit amet |
