@@ -37,3 +37,38 @@ respHash2 = response.to_hash
 print "Order status is currently: " +
 respHash2[:order_detail][:status] + "\n"
 ```
+
+### 8.1.2 REST
+```Ruby
+require 'rest_client'
+require 'json'
+base_url = “https://rest.test.bitpos.me”
+payment_base_url = https://payment.test.bitpos.me
+api_key = “example_api_key_5452435432543”
+api_key_password = “password”
+jdata = JSON.generate(
+{
+"currency" => "AUD",
+"amount" => 250,
+"reference" => "TEST2",
+"description" => "Desc",
+"successURL" => "http://www.example.com/success",
+"failureURL" => "http://www.example.com/failure",
+})
+resource = RestClient::Resource.new( base_url + '
+/services/webpay/order/create', api_key, api_key_password )
+response = resource.post jdata, {:content_type => :json}
+respHash = JSON.parse(response.to_str)
+print "Created order with amount (satoshis): " +
+respHash["satoshis"].to_s + "\n\n"
+orderId = respHash["encodedOrderId"]
+print "Web order URL is: “ + payment_base_url +
+“/payment.jsp?orderId=" + orderId + "\n\n"
+#Getting status..
+resource = RestClient::Resource.new( base_url + '
+/services/webpay/order/status/' + orderId, api_key,
+api_key_password )
+response = resource.get( {:content_type => :json} )
+respHash2 = JSON.parse(response.to_str)
+print "Status is: " + respHash2["status"] + "\n"
+```
