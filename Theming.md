@@ -1,1 +1,0 @@
-It is possible to theme the QR code payment screen iframe and redirect using CSS you may upload to BitPOS.
